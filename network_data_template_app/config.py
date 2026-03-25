@@ -9,8 +9,11 @@ def get_config() -> dict[str, str]:
     container_name = get_os_env_string(
         "CONTAINER_NAME", "fullraysmapperfeb"
     )
-    iam_client_id = get_os_env_string("IAM_CLIENT_ID", "")
-    iam_client_secret = get_os_env_string("IAM_CLIENT_SECRET", "")
+    client_creds_mount_path = get_os_env_string("CLIENT_CREDS_MOUNT_PATH", "/var/run/secrets")
+    client_id_file_name = get_os_env_string("CLIENT_ID_FILE_NAME", "clientId")
+    client_secret_file_name = get_os_env_string("CLIENT_SECRET_FILE_NAME", "clientSecret")
+    iam_client_id = _read_secret_file(os.path.join(client_creds_mount_path, client_id_file_name))
+    iam_client_secret = _read_secret_file(os.path.join(client_creds_mount_path, client_secret_file_name))
     eic_host_url = get_os_env_string("EIC_HOST_URL", "")
     ca_cert_file_name = get_os_env_string("CA_CERT_FILE_NAME", "")
     ca_cert_file_path = get_os_env_string("CA_CERT_FILE_PATH", "")
@@ -65,6 +68,15 @@ def validate_type(env_variable, expected_type, default):
         raise TypeError("Unsupported type for validation")
     except (ValueError, TypeError):
         return default
+
+
+def _read_secret_file(file_path: str) -> str:
+    """Read a secret value from a mounted file. Returns empty string if file not found."""
+    try:
+        with open(file_path, "r") as f:
+            return f.read().strip()
+    except FileNotFoundError:
+        return ""
 
 
 def get_os_env_string(env_name: str, default_value: str) -> str:

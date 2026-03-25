@@ -12,6 +12,13 @@ AppComponentList:
       Version: 2.0.0
       Path: OtherDefinitions/DataManagement
       ArtefactType: DataManagement
+    - NameofComponent: fullraysmapperfeb-security-management
+      Version: 1.0.0
+      Path: OtherDefinitions/SecurityManagement
+      ArtefactType: SecurityManagement
+APPPermissions:
+    - Resource: kafka
+      Scope: fullraysmapperfeb
 APPRoles:
     - Name: TopologyInventory_Application_ReadOnly
     - Name: NetworkConfiguration_Application_ReadOnly

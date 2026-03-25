@@ -364,3 +364,20 @@ Define the annotations for security policy
 {{- define "fullraysmapperfeb.securityPolicy.annotations" -}}
 # Automatically generated annotations for documentation purposes.
 {{- end -}}
+
+{{/*
+Get the client credentials secret name from global values
+*/}}
+{{- define "fullraysmapperfeb.clientSecret" -}}
+{{- $clientSecret := "" -}}
+{{- if .Values.global -}}
+  {{- if .Values.global.clientCredentials -}}
+    {{- if .Values.global.clientCredentials.secret -}}
+      {{- if .Values.global.clientCredentials.secret.name -}}
+        {{- $clientSecret = .Values.global.clientCredentials.secret.name -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- print $clientSecret -}}
+{{- end -}}
