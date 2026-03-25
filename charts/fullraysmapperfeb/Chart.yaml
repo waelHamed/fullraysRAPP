@@ -1,0 +1,6 @@
+apiVersion: v2
+appVersion: "3.0.1-0"
+description: IDUN SDK Network Data Template App
+name: fullraysmapperfeb
+type: application
+version: 3.0.1-0

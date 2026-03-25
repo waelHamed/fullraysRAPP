@@ -1,0 +1,10 @@
+productName: "fullraysmapperfeb"
+productNumber: "CXC 201 0000"
+images:
+  fullraysmapperfeb:
+    productName: "Network Data Template App"
+    productNumber: ""
+    registry: "armdocker.rnd.ericsson.se"
+    repoPath: "proj-eric-oss-drop"
+    name: "fullraysmapperfeb"
+    tag: "3.0.1-0"

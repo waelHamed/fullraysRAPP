@@ -1,0 +1,20 @@
+#tosca_definitions_version: Metadata/Tosca.meta
+Description of an APP:
+    APPName: fullraysmapperfeb
+    APPProvider: Ericsson
+    APPVersion: 3.0.1-0
+    APPType: rApp
+AppComponentList:
+    - NameofComponent: fullraysmapperfeb
+      Version: 3.0.1-0
+      Path: OtherDefinitions/ASD/fullraysmapperfebASD.yaml
+      ArtefactType: ASD
+    - NameofComponent: fullraysmapperfeb-data-management
+      Version: 2.0.0
+      Path: OtherDefinitions/DataManagement
+      ArtefactType: DataManagement
+APPRoles:
+    - Name: TopologyInventory_Application_ReadOnly
+    - Name: NetworkConfiguration_Application_ReadOnly
+    - Name: Data_Management_Consumer_Application
+    - Name: SchemaRegistry_Consumer_Application_Operator

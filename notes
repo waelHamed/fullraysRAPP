@@ -1,0 +1,12 @@
+docker run --init --rm \
+  --volume $PWD/csar-output/:/tmp/csar/ \
+  --volume $HOME/.docker:/root/.docker \
+  --volume /var/run/docker.sock:/var/run/docker.sock \
+  --workdir /target \
+  --volume $PWD/examplerAppPackage:/target \
+  armdocker.rnd.ericsson.se/proj-eric-oss-dev-test/releases/eric-oss-app-package-tool:latest \
+  generate --tosca /target/Metadata/Tosca.meta \
+  --name examplerAppPackage \
+  --images /tmp/csar/docker.tar \
+  --helm3 \
+  --output /tmp/csar
